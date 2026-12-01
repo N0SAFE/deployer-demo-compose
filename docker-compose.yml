@@ -1,0 +1,8 @@
+services:
+  web:
+    image: nginx:alpine
+    depends_on:
+      - api
+  api:
+    image: hashicorp/http-echo:1.0
+    command: ["-listen=:5678", "-text=compose api says hi"]
